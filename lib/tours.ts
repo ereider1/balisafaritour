@@ -148,16 +148,16 @@ export const TOURS: Tour[] = [
     summary:
       "Follow a highland route through rice terraces and coffee country to Mount Batur views.",
     stops: [
-      "Tirta Empul Holy Spring Temple",
-      "Mount Batur View",
-      "Coffee Plantation",
       "Tegalalang Rice Terrace",
+      "Umah Bali Kuno",
+      "Coffee Plantation",
+      "Mount Batur",
     ],
     highlights: [
-      "See Mount Batur and its volcanic landscape from Kintamani",
       "Visit the Tegalalang rice terraces",
       "Add a coffee plantation stop along the way",
       "Enjoy a scenic private drive into Bali's highlands",
+      "See Mount Batur and its volcanic landscape from Kintamani",
     ],
     itinerary: [
       {
@@ -200,7 +200,7 @@ export const TOURS: Tour[] = [
       "Follow the south-coast road to Uluwatu Temple, sunset views and the Kecak fire dance.",
     stops: [
       "Pandawa Beach",
-      "Garuda Wisnu Kencan",
+      "Coffee Plantation",
       "Uluwatu Temple",
       "Kecak Fire Dance",
     ],
