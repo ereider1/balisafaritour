@@ -1,52 +1,29 @@
-import { headers } from "next/headers";
-import { SITES, siteForHost } from "@/lib/domains";
-import TrackedWhatsAppLink from "@/components/tracked-whatsapp-link";
-
-export default async function Footer() {
-  const headersList = await headers();
-  const currentSite = siteForHost(headersList.get("host"));
-  const otherSites = Object.values(SITES).filter((s) => s.key !== currentSite.key);
-
+export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white py-12 px-4 md:px-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          <div>
-            <h3 className="text-lg font-bold mb-4">Bali Safari Tour</h3>
-            <p className="text-gray-400">
-              Premium Volkswagen tour experiences in beautiful Bali.
-            </p>
+    <footer className="bg-[#1d211e] py-14 text-white">
+      <div className="container-max container-padding">
+        <div className="grid gap-10 md:grid-cols-[1.2fr_.8fr_.8fr]">
+          <div className="max-w-sm">
+            <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold uppercase">Bali Safari Tour</h3>
+            <p className="mt-3 text-base font-semibold leading-6 text-white/45">Your Day! Your Tour!</p>
+            <p className="mt-3 text-base leading-7 text-white/45">Private classic Volkswagen adventures, guided by locals and made one day at a time.</p>
           </div>
           <div>
-            <h4 className="text-lg font-bold mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-gray-400">
-              <li><a href="#" className="hover:text-white">Tours</a></li>
-              <li><a href="#" className="hover:text-white">Gallery</a></li>
-              <li><a href="#" className="hover:text-white">Contact</a></li>
-            </ul>
+            <h4 className="text-[10px] font-bold uppercase tracking-[.2em] text-white/50">Explore</h4>
+            <nav className="mt-4 grid gap-2 text-sm text-white/70">
+              <a href="/tours">Tours</a>
+              <a href="/guest-photos">Guest Photos</a>
+              <a href="/#reviews">Guest Reviews</a>
+              <a href="/leave-a-review">Leave a review</a>
+            </nav>
           </div>
           <div>
-            <h4 className="text-lg font-bold mb-4">Follow Us</h4>
-            <div className="flex space-x-4 text-gray-400">
-              <a href="#" className="hover:text-white">Facebook</a>
-              <a href="#" className="hover:text-white">Instagram</a>
-              <TrackedWhatsAppLink href="https://wa.link/v1x5pl" source="footer_link" className="hover:text-white">WhatsApp</TrackedWhatsAppLink>
-            </div>
+            <h4 className="text-[10px] font-bold uppercase tracking-[.2em] text-white/50">Explore Bali</h4>
+            <nav className="mt-4 grid gap-2 text-sm text-white/70">
+              <a href="/map">Map</a>
+              <a href="/bali-guide">Bali guide</a>
+            </nav>
           </div>
-        </div>
-        <div className="border-t border-gray-700 pt-8 text-center text-gray-400">
-          <p>&copy; 2026 Bali Safari Tour. All rights reserved.</p>
-          <p className="mt-2 text-sm">
-            Explore more —{" "}
-            {otherSites.map((s, i) => (
-              <span key={s.key}>
-                <a href={s.path} className="hover:text-white">
-                  {s.label}
-                </a>
-                {i < otherSites.length - 1 ? " · " : ""}
-              </span>
-            ))}
-          </p>
         </div>
       </div>
     </footer>

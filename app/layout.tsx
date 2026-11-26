@@ -6,6 +6,7 @@ import { headers } from "next/headers";
 import { siteForHost } from "@/lib/domains";
 import FloatingWhatsApp from "@/components/floating-whatsapp";
 import GoogleAdsTracking from "@/components/google-ads-tracking";
+import Footer from "@/components/footer";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-body" });
@@ -170,7 +171,10 @@ export default async function RootLayout({
             />
           </>
         ) : null}
-        <ClerkProvider dynamic>{children}</ClerkProvider>
+        <ClerkProvider dynamic>
+          {children}
+          <Footer />
+        </ClerkProvider>
         <FloatingWhatsApp />
         <GoogleAdsTracking />
       </body>

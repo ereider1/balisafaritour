@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import AttractionGuide from "@/components/attraction-guide";
 import DomainHero from "@/components/domain-hero";
 import DomainBooking from "@/components/domain-booking";
-import EditorialFooter from "@/components/editorial-footer";
 import FullDayTours from "@/components/full-day-tours";
 import { SITES } from "@/lib/domains";
 
@@ -44,7 +43,6 @@ export default function GoBaliPage() {
       <AttractionGuide />
       <FullDayTours />
       <DomainBooking script="Seen something you love?" title="Turn the guide into a journey" description="Send us the places on your shortlist. A local driver-guide will connect them into a realistic private route with the right timing, pace and a few good surprises." image="/tourpics/uluwatu.jpg" />
-      <EditorialFooter current="gobali" />
     </main>
   );
 }

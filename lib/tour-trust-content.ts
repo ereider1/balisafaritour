@@ -43,7 +43,7 @@ export const TOUR_FAQS = [
   },
   {
     question: "Can I change the route on the day?",
-    answer: "Yes. Tell your driver where you would like to go—your day, your tour.",
+    answer: "YES! Tell your driver where you would like to go. Your day! Your tour!",
   },
 ];
 

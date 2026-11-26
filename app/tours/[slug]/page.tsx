@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArrowIcon from "@/components/arrow-icon";
-import EditorialFooter from "@/components/editorial-footer";
 import Header from "@/components/header";
 import TourBookingForm from "@/components/tour-booking-form";
 import TrackedWhatsAppLink from "@/components/tracked-whatsapp-link";
@@ -300,7 +299,6 @@ export default async function TourDetailPage({ params }: TourPageProps) {
         </div>
       </section>
 
-      <EditorialFooter current="main" />
     </main>
   );
 }

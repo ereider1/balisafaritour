@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Header from "@/components/header";
-import EditorialFooter from "@/components/editorial-footer";
 import ReviewForm from "@/components/review-form";
 
 export const metadata: Metadata = {
@@ -79,7 +78,6 @@ export default function LeaveAReviewPage() {
         </div>
       </section>
 
-      <EditorialFooter current="main" />
     </main>
   );
 }

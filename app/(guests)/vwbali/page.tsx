@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import GuestShowcase from "@/components/guest-showcase";
 import DomainHero from "@/components/domain-hero";
 import DomainBooking from "@/components/domain-booking";
-import EditorialFooter from "@/components/editorial-footer";
 // import FullDayTours from "@/components/full-day-tours";
 import { SITES } from "@/lib/domains";
 // import BaliVideoStories from "@/components/balivideostories";
@@ -64,7 +63,6 @@ export default function VwBaliPage() {
         description="Tell us who you're traveling with and what makes a perfect Bali day. We'll help shape the route—and leave plenty of room for the unplanned moments."
         image="/gallerypics/bali_vw_24.jpg"
       />
-      <EditorialFooter current="vwbali" />
 
     </main>
   );
