@@ -88,7 +88,7 @@ export default function FullDayTours() {
         </div>
 
         <p className="mx-auto mt-5 max-w-2xl text-center text-sm font-semibold leading-6 tracking-[-0.01em] text-black/60 sm:mt-9 sm:text-lg sm:leading-7">
-          Pickup and drop-off anywhere in Bali is included in the price.
+          Pickup and drop-off anywhere in Bali IS INCLUDED in the price! No hidden fees!
         </p>
       </div>
     </section>
