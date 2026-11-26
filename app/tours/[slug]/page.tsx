@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ArrowIcon from "@/components/arrow-icon";
 import EditorialFooter from "@/components/editorial-footer";
 import Header from "@/components/header";
+import TourBookingForm from "@/components/tour-booking-form";
 import TrackedWhatsAppLink from "@/components/tracked-whatsapp-link";
 import TourGallery from "@/components/tour-gallery";
 import { WhatsIncluded } from "@/components/tour-trust-sections";
@@ -67,191 +68,177 @@ export default async function TourDetailPage({ params }: TourPageProps) {
     <main className="min-h-screen bg-[#f4f3ee] text-[#20241f]">
       <Header />
 
-      <section className="container-max container-padding pb-10 pt-10 sm:pb-16 sm:pt-14">
-        <Link
-          href="/tours"
-          className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#425f32] hover:text-[#718b4c]"
-        >
-          <span aria-hidden>←</span> All Bali tours
-        </Link>
-        <div className="mt-7 flex flex-wrap items-end justify-between gap-5">
-          <div className="max-w-3xl">
-            <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[#718b4c]">
-              {tour.location} · {tour.duration}
-            </p>
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-black uppercase leading-[.9] tracking-tight sm:text-6xl">
-              {tour.name}
-            </h1>
-            <p className="mt-5 font-[family-name:var(--font-display)] text-xl font-black text-[#425f32] sm:text-2xl">
-              {formatTourPrice(tour)}
-            </p>
-          </div>
-          <p className="text-sm leading-6 text-black/55 sm:text-base sm:leading-7">
-            {tour.summary}
-          </p>
-        </div>
+      <section className="container-max container-padding pb-20 pt-10 sm:pb-28 sm:pt-14">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(17rem,.75fr)] lg:gap-12">
+          <div className="min-w-0">
+            <Link
+              href="/tours"
+              className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#425f32] hover:text-[#718b4c]"
+            >
+              <span aria-hidden>←</span> All Bali tours
+            </Link>
+            <div className="mt-7">
+              <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[#718b4c]">
+                {tour.location} · {tour.duration}
+              </p>
+              <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-black uppercase leading-[.9] tracking-tight sm:text-6xl">
+                {tour.name}
+              </h1>
+              <p className="mt-5 font-[family-name:var(--font-display)] text-xl font-black text-[#425f32] sm:text-2xl">
+                {formatTourPrice(tour)}
+              </p>
+              <p className="mt-3 text-sm leading-6 text-black/55 sm:text-base sm:leading-7">
+                {tour.summary}
+              </p>
+            </div>
 
-        <dl className="mt-7 grid gap-4 border-y border-black/10 py-5 text-sm sm:grid-cols-2">
-          <div>
-            <dt className="text-[10px] font-bold uppercase tracking-[.16em] text-black/40">Duration</dt>
-            <dd className="mt-1 text-black/70">{tour.duration}</dd>
-          </div>
-          <div>
-            <dt className="text-[10px] font-bold uppercase tracking-[.16em] text-black/40">Pickup area</dt>
-            <dd className="mt-1 text-black/70">{tour.pickupArea}</dd>
-          </div>
-        </dl>
-        <TrackedWhatsAppLink
-          href={getTourWhatsAppHref(tour)}
-          source={`tour_detail_${tour.slug}`}
-          target="_blank"
-          className="btn-primary mt-5 bg-[#79924f]"
-        >
-          WhatsApp Info or Booking <ArrowIcon className="size-3.5 shrink-0" />
-        </TrackedWhatsAppLink>
-
-        <TourGallery images={tour.gallery} tourName={tour.name} />
-
-        <div className="mt-10 grid gap-8 border-t border-black/10 pt-8 lg:grid-cols-[1.2fr_.8fr]">
-          <section>
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-black uppercase tracking-tight">
-              Sample itinerary
-            </h2>
-            <ol className="mt-5 space-y-4">
-              {tour.itinerary.map((stop, index) => (
-                <li key={stop.title} className="flex gap-4">
-                  <span className="text-xs font-bold text-[#718b4c]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 className="font-bold">{stop.title}</h3>
-                    <p className="mt-1 text-sm leading-6 text-black/55">{stop.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-          <WhatsIncluded compact />
-        </div>
-      </section>
-
-      <section className="container-max container-padding grid gap-8 pb-20 lg:grid-cols-[minmax(0,1.7fr)_minmax(17rem,.75fr)] lg:gap-12 lg:pb-28">
-        <article className="min-w-0">
-          <p className="max-w-3xl text-sm leading-7 text-black/65 sm:text-base sm:leading-8">
-            {tour.description}
-          </p>
-
-          <section id="highlights" className="scroll-mt-28 border-b border-black/10 py-8">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-black uppercase tracking-tight">
-              Tour highlights
-            </h2>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-              {tour.highlights.map((highlight) => (
-                <li key={highlight} className="flex gap-3 text-sm leading-6 text-black/65">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#718b4c]" />
-                  {highlight}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="border-b border-black/10 py-8">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-black uppercase tracking-tight">
-              Destinations
-            </h2>
-            <ol className="mt-5 grid gap-3 sm:grid-cols-2">
-              {tour.stops.map((stop, index) => (
-                <li key={stop} className="flex gap-3 text-sm leading-6 text-black/65">
-                  <span className="font-bold text-[#718b4c]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  {stop}
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section id="tour-info" className="scroll-mt-28 border-b border-black/10 py-8">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-black uppercase tracking-tight">
-              Tour information
-            </h2>
-            <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-              {[
-                ["Duration", tour.duration],
-                ["Tour type", "Private classic VW and driver-guide"],
-                ["Pickup", tour.pickupArea],
-                ["Your guide", "Driver-guide included"],
-              ].map(([label, value]) => (
-                <div key={label} className="border-l-2 border-[#b6cd72] pl-4">
-                  <dt className="text-[10px] font-bold uppercase tracking-[.16em] text-black/40">
-                    {label}
-                  </dt>
-                  <dd className="mt-1 text-sm leading-6 text-black/70">{value}</dd>
-                </div>
-              ))}
+            <TourGallery images={tour.gallery} tourName={tour.name} />
+            <dl className="mt-6 grid gap-4 border-y border-black/10 py-5 text-sm sm:grid-cols-2">
+              <div>
+                <dt className="text-[10px] font-bold uppercase tracking-[.16em] text-black/40">
+                  Duration
+                </dt>
+                <dd className="mt-1 text-black/70">{tour.duration}</dd>
+              </div>
+              <div>
+                <dt className="text-[10px] font-bold uppercase tracking-[.16em] text-black/40">
+                  Pickup area
+                </dt>
+                <dd className="mt-1 text-black/70">{tour.pickupArea}</dd>
+              </div>
             </dl>
-          </section>
+            <TrackedWhatsAppLink
+              href={getTourWhatsAppHref(tour)}
+              source={`tour_detail_${tour.slug}`}
+              target="_blank"
+              className="btn-primary mt-5 bg-[#79924f]"
+            >
+              WhatsApp Info or Booking <ArrowIcon className="size-3.5 shrink-0" />
+            </TrackedWhatsAppLink>
 
-          <section className="py-8">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-black uppercase tracking-tight">
-              Before you book
-            </h2>
-            <ul className="mt-5 space-y-3 text-sm leading-6 text-black/65">
-              <li>Share your travel date, pickup area and the stops you have in mind.</li>
-              <li>We&apos;ll confirm availability, pickup timing and route details with you.</li>
-              <li>Some locations and performances have their own opening hours or access conditions.</li>
-            </ul>
-          </section>
-        </article>
+            <div className="mt-10 grid gap-8 border-t border-black/10 pt-8 lg:grid-cols-[1.2fr_.8fr]">
+              <section>
+                <h2 className="font-[family-name:var(--font-display)] text-2xl font-black uppercase tracking-tight">
+                  Sample itinerary
+                </h2>
+                <ol className="mt-5 space-y-4">
+                  {tour.itinerary.map((stop, index) => (
+                    <li key={stop.title} className="flex gap-4">
+                      <span className="text-xs font-bold text-[#718b4c]">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <h3 className="font-bold">{stop.title}</h3>
+                        <p className="mt-1 text-sm leading-6 text-black/55">
+                          {stop.description}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+              <WhatsIncluded compact />
+            </div>
 
-        <aside id="contact" className="scroll-mt-28">
-          <div className="sticky top-24 space-y-4">
-            <div className="bg-white p-6 shadow-[0_14px_40px_rgb(30_42_25/0.1)] sm:p-7">
-              <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#718b4c]">
-                Plan with Bali Safari Tour
+            <article className="mt-10 max-w-4xl border-t border-black/10 pt-8">
+              <p className="max-w-3xl text-sm leading-7 text-black/65 sm:text-base sm:leading-8">
+                {tour.description}
               </p>
-              <p className="mt-4 font-[family-name:var(--font-display)] text-2xl font-black uppercase leading-tight">
-                Make this Bali day yours
-              </p>
-              <p className="mt-3 text-sm leading-6 text-black/55">
-                Ask about availability, the route and the current price. We&apos;ll
-                help you plan directly with our team.
-              </p>
-              <TrackedWhatsAppLink
-                href={getTourWhatsAppHref(tour)}
-                source={`tour_detail_${tour.slug}`}
-                target="_blank"
-                className="btn-primary mt-6 flex w-full justify-center bg-[#79924f] text-center"
-              >
-                Book on WhatsApp <ArrowIcon className="ml-2 size-3.5 shrink-0" />
-              </TrackedWhatsAppLink>
+
+              <section id="highlights" className="scroll-mt-28 border-b border-black/10 py-8">
+                <h2 className="font-[family-name:var(--font-display)] text-2xl font-black uppercase tracking-tight">
+                  Tour highlights
+                </h2>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {tour.highlights.map((highlight) => (
+                    <li key={highlight} className="flex gap-3 text-sm leading-6 text-black/65">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#718b4c]" />
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="border-b border-black/10 py-8">
+                <h2 className="font-[family-name:var(--font-display)] text-2xl font-black uppercase tracking-tight">
+                  Destinations
+                </h2>
+                <ol className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {tour.stops.map((stop, index) => (
+                    <li key={stop} className="flex gap-3 text-sm leading-6 text-black/65">
+                      <span className="font-bold text-[#718b4c]">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {stop}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+
+              <section id="tour-info" className="scroll-mt-28 border-b border-black/10 py-8">
+                <h2 className="font-[family-name:var(--font-display)] text-2xl font-black uppercase tracking-tight">
+                  Tour information
+                </h2>
+                <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+                  {[
+                    ["Duration", tour.duration],
+                    ["Tour type", "Private classic VW and driver-guide"],
+                    ["Pickup", tour.pickupArea],
+                    ["Your guide", "Driver-guide included"],
+                  ].map(([label, value]) => (
+                    <div key={label} className="border-l-2 border-[#b6cd72] pl-4">
+                      <dt className="text-[10px] font-bold uppercase tracking-[.16em] text-black/40">
+                        {label}
+                      </dt>
+                      <dd className="mt-1 text-sm leading-6 text-black/70">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+
+              <section className="py-8">
+                <h2 className="font-[family-name:var(--font-display)] text-2xl font-black uppercase tracking-tight">
+                  Before you book
+                </h2>
+                <ul className="mt-5 space-y-3 text-sm leading-6 text-black/65">
+                  <li>Share your travel date, pickup area and the stops you have in mind.</li>
+                  <li>We&apos;ll confirm availability, pickup timing and route details with you.</li>
+                  <li>
+                    Some locations and performances have their own opening hours or access conditions.
+                  </li>
+                </ul>
+              </section>
+            </article>
+          </div>
+
+          <aside id="contact" className="scroll-mt-28 lg:col-start-2 lg:row-start-1">
+            <div className="space-y-4 lg:sticky lg:top-24">
+              <TourBookingForm tourName={tour.name} tourSlug={tour.slug} />
               <a
                 href="tel:+6281237812783"
-                className="mt-4 flex items-center justify-between border-t border-black/10 pt-4 text-sm font-semibold text-[#425f32]"
+                className="flex items-center justify-between border-t border-black/10 pt-4 text-sm font-semibold text-[#425f32]"
               >
                 Call us <span>{phone}</span>
               </a>
-              <div className="mt-5 space-y-2 border-t border-black/10 pt-5 text-xs text-black/55">
-                <p>Private tour · Flexible route</p>
-                <p>{tour.pickupArea}</p>
+              <div className="bg-[#e7e9dc] p-6">
+                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#718b4c]">
+                  Need a different route?
+                </p>
+                <p className="mt-2 text-sm leading-6 text-black/65">
+                  Combine favorite stops or ask simply ask for a driver for half
+                  day or full day. Our drivers will take you anywhere! It is more
+                  fun in a convertible VW!
+                </p>
+                <Link
+                  href={SITES.balisafari.path}
+                  className="mt-4 inline-flex text-[10px] font-bold uppercase tracking-[.16em] text-[#425f32]"
+                >
+                  Build your own tour <ArrowIcon className="ml-2 size-3.5 shrink-0" />
+                </Link>
               </div>
             </div>
-            <div className="bg-[#e7e9dc] p-6">
-              <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#718b4c]">
-                Need a different route?
-              </p>
-              <p className="mt-2 text-sm leading-6 text-black/65">
-                Combine favorite stops or ask simply ask for a driver for half day or full day. Our drivers will take you anywhere! It is more fun in a convertible VW!
-              </p>
-              <Link
-                href={SITES.balisafari.path}
-                className="mt-4 inline-flex text-[10px] font-bold uppercase tracking-[.16em] text-[#425f32]"
-              >
-                Build your own tour <ArrowIcon className="ml-2 size-3.5 shrink-0" />
-              </Link>
-            </div>
-          </div>
-        </aside>
+          </aside>
+        </div>
       </section>
 
       <section className="bg-white py-16 sm:py-20">
