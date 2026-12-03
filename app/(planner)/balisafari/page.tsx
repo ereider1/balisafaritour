@@ -78,7 +78,7 @@ export const metadata: Metadata = {
 //   },
 // ];
 
-const whatsappBase = "https://wa.me/6281237812783?text=";
+// const whatsappBase = "https://wa.me/6281237812783?text=";
 
 export default function BaliSafariPage() {
   return (
